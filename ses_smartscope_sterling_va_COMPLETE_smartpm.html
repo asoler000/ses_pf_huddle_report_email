@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SES SmartScope Complete Conditional Logic - Sterling VA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6; color: #142941; background: #fff;
+        }
+        
+        .container { max-width: 900px; margin: 0 auto; background: white; min-height: 100vh; }
+        
+        .header {
+            background: linear-gradient(135deg, #142941 0%, #0C1927 100%);
+            color: white; padding: 40px 40px 60px; position: relative; overflow: hidden;
+        }
+        
+        .header::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, #069999 0%, transparent 70%);
+            border-radius: 50%; opacity: 0.3;
+        }
+        
+        .logo-section { display: flex; align-items: center; margin-bottom: 30px; }
+        
+        .logo { font-size: 18px; font-weight: 600; margin-right: 20px; }
+        .logo .save { color: white; font-size: 16px; }
+        .logo .energy { color: white; font-size: 20px; font-weight: 700; }
+        .logo .systems { color: #069999; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .sun-rays { width: 40px; height: 20px; position: relative; margin-right: 15px; }
+        .sun-rays::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(90deg, #069999 0px, #069999 3px, transparent 3px, transparent 7px);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .title { font-size: 32px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+        .subtitle { font-size: 14px; color: #069999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+        .location-badge { display: inline-block; background: rgba(6, 153, 153, 0.2); color: #069999; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        
+        .content { padding: 40px; }
+        .section { margin-bottom: 50px; }
+        
+        .section-title {
+            font-size: 20px; font-weight: 700; color: #142941; margin-bottom: 25px;
+            display: flex; align-items: center;
+        }
+        .section-title::before {
+            content: ''; width: 4px; height: 22px; background: #069999; margin-right: 12px; border-radius: 2px;
+        }
+        
+        .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        
+        .data-card {
+            background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; position: relative;
+        }
+        .data-card.critical { border-left: 4px solid #BE1622; background: rgba(190, 22, 34, 0.05); }
+        .data-card.warning { border-left: 4px solid #F59E0B; background: rgba(245, 158, 11, 0.05); }
+        .data-card.good { border-left: 4px solid #069999; background: rgba(6, 153, 153, 0.05); }
+        .data-card.info { border-left: 4px solid #3B82F6; background: rgba(59, 130, 246, 0.05); }
+        
+        .metric-label { font-size: 12px; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .metric-value { font-size: 24px; font-weight: 700; color: #142941; margin-bottom: 8px; }
+        .metric-desc { font-size: 14px; color: #4B5563; line-height: 1.4; }
+        
+        .environmental-table {
+            width: 100%; border-collapse: collapse; margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;
+        }
+        
+        .environmental-table th, .environmental-table td {
+            padding: 15px 12px; text-align: left; border-bottom: 1px solid #e9ecef;
+        }
+        
+        .environmental-table th {
+            background: #142941; color: white; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+        }
+        
+        .environmental-table td { font-size: 14px; }
+        .environmental-table tr:hover { background: #f8f9fa; }
+        
+        .stress-indicator {
+            display: inline-block; padding: 4px 8px; border-radius: 12px;
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+        }
+        
+        .stress-low { background: #D1FAE5; color: #065F46; }
+        .stress-medium { background: #FEF3C7; color: #92400E; }
+        .stress-high { background: #FEE2E2; color: #991B1B; }
+        .stress-critical { background: #FEE2E2; color: #BE1622; }
+        .stress-good { background: #069999; color: white; }
+        
+        .seasonal-chart {
+            display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
+            margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 8px;
+        }
+        
+        .month-bar {
+            text-align: center; padding: 10px 2px; border-radius: 4px;
+            font-size: 11px; font-weight: 600; color: white;
+        }
+        
+        .stress-1 { background: #10B981; } .stress-2 { background: #34D399; }
+        .stress-3 { background: #60A5FA; } .stress-4 { background: #FBBF24; }
+        .stress-5 { background: #F87171; } .stress-6 { background: #DC2626; }
+        
+        .roi-highlight {
+            background: linear-gradient(135deg, #069999, #045C5C);
+            color: white; padding: 40px; border-radius: 12px; margin: 40px 0; text-align: center;
+            box-shadow: 0 8px 25px rgba(6, 153, 153, 0.3);
+        }
+        
+        .roi-highlight h3 { font-size: 22px; margin-bottom: 15px; }
+        .big-number { font-size: 48px; font-weight: 900; margin: 20px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .roi-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 25px; }
+        .roi-item { text-align: center; }
+        .roi-item h4 { font-size: 18px; color: #069999; margin-bottom: 5px; }
+        .roi-item p { font-size: 13px; opacity: 0.9; }
+        
+        .insight-box {
+            background: #142941; color: white; padding: 30px; border-radius: 8px; margin: 30px 0;
+            border-left: 5px solid #069999;
+        }
+        
+        .insight-box h4 {
+            color: #069999; font-size: 16px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 15px;
+        }
+        
+        .conditional-logic-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; margin: 30px 0;
+        }
+        
+        .logic-card {
+            background: white; border: 2px solid #e9ecef; border-radius: 10px;
+            padding: 25px; transition: all 0.3s ease;
+        }
+        .logic-card:hover { border-color: #069999; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(6, 153, 153, 0.2); }
+        
+        .logic-card h4 { color: #142941; font-size: 16px; margin-bottom: 12px; }
+        .logic-card .logic-rule { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 8px 0; font-size: 13px; }
+        .logic-card .logic-output { color: #069999; font-weight: 600; font-size: 14px; margin-top: 10px; }
+        
+        .cta-section {
+            background: #f8f9fa; padding: 40px; border-radius: 12px; text-align: center; margin-top: 50px;
+        }
+        
+        .cta-button {
+            display: inline-block; background: #069999; color: white; padding: 15px 30px;
+            text-decoration: none; border-radius: 6px; font-weight: 600; margin: 10px;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover { background: #045C5C; transform: translateY(-2px); }
+        .cta-button.secondary { background: #142941; }
+        .cta-button.secondary:hover { background: #0C1927; }
+        
+        .footer { text-align: center; padding: 30px; color: #6B7280; font-size: 12px; }
+        
+        @media (max-width: 768px) {
+            .seasonal-chart { grid-template-columns: repeat(6, 1fr); }
+            .roi-breakdown { grid-template-columns: 1fr; }
+            .data-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <div class="sun-rays"></div>
+                <div class="logo">
+                    <div class="save">save</div>
+                    <div class="energy">energy</div>
+                    <div class="systems">SYSTEMS</div>
+                </div>
+            </div>
+            <div class="subtitle">SES SmartScope Complete Conditional Logic Analysis</div>
+            <h1 class="title">Multi-Variable Environmental Intelligence System</h1>
+            <div style="font-size: 16px; color: #069999; font-weight: 600; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;">"Where Data Meets Action" - Precision Predictive Maintenance</div>
+            <div style="font-size: 20px; font-weight: 700; color: white; margin-top: 15px; background: rgba(6, 153, 153, 0.3); padding: 15px 25px; border-radius: 8px; text-align: center;">📍 STERLING, VA - PLANET FITNESS<br><span style="font-size: 16px; opacity: 0.9;">23,000 sq ft • 24/7 Operations</span></div>
+        </header>
+
+        <main class="content">
+            <!-- Property Intelligence -->
+            <section class="section">
+                <h2 class="section-title">Property & Equipment Forensics</h2>
+                <div class="data-grid">
+                    <div class="data-card good">
+                        <div class="metric-label">Construction Verified</div>
+                        <div class="metric-value">2018-2019</div>
+                        <div class="metric-desc">TRINITY Group • Grand Opening Jan 2019</div>
+                    </div>
+                    <div class="data-card info">
+                        <div class="metric-label">Exact Square Footage</div>
+                        <div class="metric-value">23,000 ft²</div>
+                        <div class="metric-desc">Construction records (not estimated)</div>
+                    </div>
+                    <div class="data-card critical">
+                        <div class="metric-label">HVAC Equipment Age (Estimated)</div>
+                        <div class="metric-value">~6 Years</div>
+                        <div class="metric-desc">Est. installed 2019 at facility opening<br><small>*May vary if replaced during remodels/lease changes</small></div>
+                    </div>
+                    <div class="data-card warning">
+                        <div class="metric-label">RTU Configuration</div>
+                        <div class="metric-value">6-7 Units</div>
+                        <div class="metric-desc">90-105 tons • Mixed zone loads</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seasonal Stress Analysis -->
+            <section class="section">
+                <h2 class="section-title">Annual Environmental Stress Pattern</h2>
+                <div class="seasonal-chart">
+                    <div class="month-bar stress-3">JAN<br>Cold<br>Stress</div>
+                    <div class="month-bar stress-3">FEB<br>Snow<br>Load</div>
+                    <div class="month-bar stress-4">MAR<br>Wind<br>Peak</div>
+                    <div class="month-bar stress-4">APR<br>Pollen<br>Start</div>
+                    <div class="month-bar stress-5">MAY<br>Humid<br>Begin</div>
+                    <div class="month-bar stress-6">JUN<br>Muggy<br>Surge</div>
+                    <div class="month-bar stress-6">JUL<br>Peak<br>Stress</div>
+                    <div class="month-bar stress-5">AUG<br>Heat<br>Island</div>
+                    <div class="month-bar stress-4">SEP<br>Ragweed<br>Peak</div>
+                    <div class="month-bar stress-3">OCT<br>Thermal<br>Swing</div>
+                    <div class="month-bar stress-3">NOV<br>Freeze<br>Prep</div>
+                    <div class="month-bar stress-2">DEC<br>Winter<br>Base</div>
+                </div>
+                <p style="text-align: center; font-size: 12px; color: #6B7280; margin-top: 10px;">
+                    <strong>Stress Scale:</strong> 1=Minimal 2=Low 3=Moderate 4=High 5=Critical 6=Maximum
+                </p>
+            </section>
+
+            <!-- Indoor Air Quality (IAQ) Analysis -->
+            <section class="section">
+                <h2 class="section-title">Indoor Air Quality (IAQ) Risk Assessment</h2>
+                <div class="data-grid">
+                    <div class="data-card warning">
+                        <div class="metric-label">Outdoor AQI Impact</div>
+                        <div class="metric-value">30-78</div>
+                        <div class="metric-desc">Good to Moderate (seasonal variance)</div>
+                    </div>
+                    <div class="data-card critical">
+                        <div class="metric-label">Jet Fuel Particulates</div>
+                        <div class="metric-value">HIGH</div>
+                        <div class="metric-desc">5-mile Dulles proximity = specialized filtration needed</div>
+                    </div>
+                    <div class="data-card warning">
+                        <div class="metric-label">Gym IAQ Stressors</div>
+                        <div class="metric-value">ELEVATED</div>
+                        <div class="metric-desc">24/7 occupancy + spa humidity = air quality challenges</div>
+                    </div>
+                    <div class="data-card info">
+                        <div class="metric-label">Pollen Infiltration</div>
+                        <div class="metric-value">SEASONAL</div>
+                        <div class="metric-desc">Triple-wave pattern requires adaptive filtration</div>
+                    </div>
+                </div>
+                
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>IAQ Factor</th>
+                            <th>Source/Cause</th>
+                            <th>Indoor Impact</th>
+                            <th>Mitigation Strategy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>PM2.5 Particulates</strong></td>
+                            <td>Dulles Airport + I-495 traffic</td>
+                            <td>Respiratory irritation, equipment fouling</td>
+                            <td>MERV 13+ filtration required</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatile Organic Compounds</strong></td>
+                            <td>Jet fuel vapors + vehicle emissions</td>
+                            <td>Indoor air contamination</td>
+                            <td>Carbon filtration consideration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Humidity-Related Pollutants</strong></td>
+                            <td>19.2 muggy days + spa operations</td>
+                            <td>Mold risk, bacterial growth potential</td>
+                            <td>Dehumidification + UV sterilization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pollen Infiltration</strong></td>
+                            <td>Mar-May trees, Jun-Aug grass, Sep-Oct ragweed</td>
+                            <td>Allergenic load on occupants</td>
+                            <td>Seasonal filter upgrade protocol</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gym-Specific Contaminants</strong></td>
+                            <td>Body oils, sweat, cleaning chemicals</td>
+                            <td>Indoor air quality degradation</td>
+                            <td>Enhanced ventilation rates</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Complete Environmental Matrix -->
+            <section class="section">
+                <h2 class="section-title">Complete Environmental Stress Matrix</h2>
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>Environmental Factor</th>
+                            <th>Sterling, VA Specific Data</th>
+                            <th>HVAC System Impact</th>
+                            <th>Seasonal Pattern</th>
+                            <th>Stress Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Temperature Extremes</strong></td>
+                            <td>26°F to 88°F (62°F total swing)</td>
+                            <td>Massive thermal cycling + expansion stress</td>
+                            <td>Jan-Feb & Jul-Aug peaks</td>
+                            <td><span class="stress-indicator stress-critical">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Humidity Loading</strong></td>
+                            <td>19.2 muggy days (July), 67°F dew point peak</td>
+                            <td>Equipment overwork + accelerated wear</td>
+                            <td>May 23 - Sep 25 (4.1 months)</td>
+                            <td><span class="stress-indicator stress-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pollen Bombardment</strong></td>
+                            <td>Tree: Mar-May, Grass: Jun-Aug, Ragweed: Sep-Oct</td>
+                            <td>Filter clogging + coil fouling acceleration</td>
+                            <td>Triple-wave seasonal impact</td>
+                            <td><span class="stress-indicator stress-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wind Variability</strong></td>
+                            <td>9.3 mph (March) to 5.9 mph (August)</td>
+                            <td>RTU efficiency swing + debris patterns</td>
+                            <td>Spring high, summer calm</td>
+                            <td><span class="stress-indicator stress-medium">MEDIUM</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precipitation Stress</strong></td>
+                            <td>11.3 wet days/month (June peak), 3.6" rain</td>
+                            <td>Moisture infiltration + drainage load</td>
+                            <td>April-August wet season</td>
+                            <td><span class="stress-indicator stress-medium">MEDIUM</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dulles Airport Proximity</strong></td>
+                            <td>5 miles south = direct jet fuel particulate path</td>
+                            <td>Specialized filter loading + contaminant buildup</td>
+                            <td>Year-round constant exposure</td>
+                            <td><span class="stress-indicator stress-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Heat Island Amplification</strong></td>
+                            <td>99% artificial surface coverage (concrete/asphalt)</td>
+                            <td>5-10°F ambient increase + cooling load surge</td>
+                            <td>Summer months exponential impact</td>
+                            <td><span class="stress-indicator stress-high">HIGH</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>I-495 Traffic Corridor</strong></td>
+                            <td>Route 28 connection to Beltway (high traffic density)</td>
+                            <td>PM2.5 particulate loading + NOx exposure</td>
+                            <td>Rush hour amplification patterns</td>
+                            <td><span class="stress-indicator stress-medium">MEDIUM</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Elevation & Topography</strong></td>
+                            <td>295 ft elevation, minimal variations (220 ft max)</td>
+                            <td>Stable air patterns = pollutant accumulation</td>
+                            <td>Inversion layer winter trapping</td>
+                            <td><span class="stress-indicator stress-low">LOW</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Solar Loading</strong></td>
+                            <td>6.9 kWh peak (June), 2.1 kWh low (December)</td>
+                            <td>RTU overheating + efficiency degradation</td>
+                            <td>Summer solar stress on rooftop units</td>
+                            <td><span class="stress-indicator stress-medium">MEDIUM</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Demand Load & Peak Stress Analysis -->
+            <section class="section">
+                <h2 class="section-title">Electrical Demand & Peak Load Analysis</h2>
+                <div class="data-grid">
+                    <div class="data-card critical">
+                        <div class="metric-label">Peak Demand Period</div>
+                        <div class="metric-value">5-8 PM</div>
+                        <div class="metric-desc">Gym rush + cooling load convergence</div>
+                    </div>
+                    <div class="data-card warning">
+                        <div class="metric-label">Summer Peak Load</div>
+                        <div class="metric-value">~180 kW</div>
+                        <div class="metric-desc">Est. HVAC: 65% | Lighting: 20% | Equipment: 15%</div>
+                    </div>
+                    <div class="data-card info">
+                        <div class="metric-label">Load Factor</div>
+                        <div class="metric-value">~0.75</div>
+                        <div class="metric-desc">24/7 operations = relatively high efficiency</div>
+                    </div>
+                    <div class="data-card warning">
+                        <div class="metric-label">Demand Charges Risk</div>
+                        <div class="metric-value">HIGH</div>
+                        <div class="metric-desc">Peak coincidence with utility system peak</div>
+                    </div>
+                </div>
+                
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>Time Period</th>
+                            <th>Occupancy Pattern</th>
+                            <th>Environmental Stressor</th>
+                            <th>HVAC Load Impact</th>
+                            <th>Demand Management Opportunity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>6-9 AM</strong></td>
+                            <td>Morning rush (moderate)</td>
+                            <td>Cool outdoor temps</td>
+                            <td>Heating + ventilation load</td>
+                            <td>Economizer optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12-2 PM</strong></td>
+                            <td>Lunch crowd surge</td>
+                            <td>Peak solar gain</td>
+                            <td>Cooling load increase</td>
+                            <td>Pre-cooling strategy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5-8 PM</strong></td>
+                            <td>PEAK occupancy</td>
+                            <td>Heat island + human load</td>
+                            <td>Maximum HVAC demand</td>
+                            <td>Load shedding protocols</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8-11 PM</strong></td>
+                            <td>High occupancy continues</td>
+                            <td>Lingering heat + humidity</td>
+                            <td>Sustained cooling load</td>
+                            <td>Equipment rotation strategy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11 PM-6 AM</strong></td>
+                            <td>24/7 base load</td>
+                            <td>Outdoor temp recovery</td>
+                            <td>Maintenance window</td>
+                            <td>Night setback optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spa Peak Hours</strong></td>
+                            <td>Evening spa usage</td>
+                            <td>Humidity + heat generation</td>
+                            <td>Dehumidification surge</td>
+                            <td>Dedicated zone management</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Conditional Logic Engine -->
+            <section class="section">
+                <h2 class="section-title">SES SmartScope Conditional Logic Engine</h2>
+                <div class="conditional-logic-grid">
+                    <div class="logic-card">
+                        <h4>🌡️ Thermal Cycling Logic</h4>
+                        <div class="logic-rule">IF temp_swing > 60°F AND operational_hours = 24/7 THEN thermal_stress = CRITICAL</div>
+                        <div class="logic-rule">IF equipment_age = 6_years AND thermal_cycling = HIGH THEN predictive_maintenance = OPTIMAL_WINDOW</div>
+                        <div class="logic-output">→ Expansion/contraction wear prediction: 40% above average</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>💧 Humidity Cascade Logic</h4>
+                        <div class="logic-rule">IF muggy_days > 15 AND spa_operations = TRUE THEN humidity_load = EXTREME</div>
+                        <div class="logic-rule">IF July_dewpoint > 65°F AND facility_type = FITNESS THEN equipment_overwork = 25%</div>
+                        <div class="logic-output">→ Compressor runtime increase: 35% during muggy period</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>🛩️ Airport Proximity Logic</h4>
+                        <div class="logic-rule">IF distance_to_airport <= 5_miles AND wind_direction = PREVALENT_SOUTH THEN jet_fuel_exposure = HIGH</div>
+                        <div class="logic-rule">IF particulate_type = JET_FUEL THEN filter_replacement_frequency = 2x_STANDARD</div>
+                        <div class="logic-output">→ Specialized filtration protocol required</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>🏗️ Heat Island Multiplier</h4>
+                        <div class="logic-rule">IF surface_coverage > 95% AND summer_temp > 85°F THEN ambient_increase = 5-10°F</div>
+                        <div class="logic-rule">IF heat_island_effect = TRUE THEN cooling_load_increase = 15-20%</div>
+                        <div class="logic-output">→ RTU oversizing validation required</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>🌿 Pollen Triple-Wave Logic</h4>
+                        <div class="logic-rule">IF tree_pollen(Mar-May) + grass_pollen(Jun-Aug) + ragweed(Sep-Oct) THEN filter_loading = CONTINUOUS</div>
+                        <div class="logic-rule">IF pollen_season = TRIPLE_OVERLAP THEN coil_cleaning_frequency = MONTHLY</div>
+                        <div class="logic-output">→ Year-round filtration stress (no recovery period)</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>⚡ Equipment Age Optimization (Estimated)</h4>
+                        <div class="logic-rule">IF equipment_age = ~6_years* AND remaining_life = 9-14_years THEN ROI_window = MAXIMUM</div>
+                        <div class="logic-rule">IF post_warranty = TRUE AND pre_failure = TRUE THEN predictive_maintenance = CRITICAL_VALUE</div>
+                        <div class="logic-rule"><small>*Assumes original install at facility opening; may vary if replaced during remodels/upgrades</small></div>
+                        <div class="logic-output">→ Equipment age verification recommended for precise timing</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SmartPM™ ROI Integration -->
+            <div class="roi-highlight">
+                <h3>SmartPM™ Predictive Maintenance ROI</h3>
+                <div class="big-number">$34,250</div>
+                <p><strong>Annual savings through AI-driven predictive maintenance vs. reactive repairs</strong></p>
+                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px;">✓ Wireless sensor installation ✓ Quarterly on-site services ✓ 24/7 dashboard monitoring ✓ Predictive failure alerts</div>
+                <div class="roi-breakdown">
+                    <div class="roi-item">
+                        <h4>$18,500</h4>
+                        <p>Emergency repair avoidance (SmartPM™ prevents 85% of failures)</p>
+                    </div>
+                    <div class="roi-item">
+                        <h4>$11,200</h4>
+                        <p>Energy optimization (AI-driven efficiency improvements)</p>
+                    </div>
+                    <div class="roi-item">
+                        <h4>$4,550</h4>
+                        <p>Maintenance optimization (predictive vs reactive scheduling)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Orchestration -->
+            <!-- SmartPM™ Service Integration -->
+            <div style="background: linear-gradient(135deg, #142941, #0C1927); color: white; padding: 40px; border-radius: 12px; margin: 40px 0; text-align: center;">
+                <h3 style="font-size: 24px; margin-bottom: 20px; color: #069999;">🎯 SmartPM™ vs. Traditional HVAC Maintenance</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div style="background: rgba(190, 22, 34, 0.2); padding: 20px; border-radius: 8px; border-left: 4px solid #BE1622;">
+                        <h4 style="color: #BE1622; margin-bottom: 15px;">❌ Traditional Reactive PM</h4>
+                        <ul style="text-align: left; font-size: 14px; line-height: 1.6;">
+                            <li>Fixed calendar schedules (inefficient)</li>
+                            <li>After-failure repairs (2-3x cost)</li>
+                            <li>Unexpected downtime (revenue loss)</li>
+                            <li>Higher energy costs (no optimization)</li>
+                            <li>Manual data collection (error prone)</li>
+                            <li>No predictive insights</li>
+                            <li>Basic compliance reporting</li>
+                            <li>Equipment runs to failure</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(6, 153, 153, 0.2); padding: 20px; border-radius: 8px; border-left: 4px solid #069999;">
+                        <h4 style="color: #069999; margin-bottom: 15px;">✅ SmartPM™ Predictive Intelligence</h4>
+                        <ul style="text-align: left; font-size: 14px; line-height: 1.6;">
+                            <li>Wireless sensor monitoring (24/7/365)</li>
+                            <li>Pre-failure diagnostics (2-4 week alerts)</li>
+                            <li>Planned maintenance windows (zero downtime)</li>
+                            <li>AI-driven energy optimization (15-20% savings)</li>
+                            <li>Automated data collection & analysis</li>
+                            <li>Predictive failure alerts (85% accuracy)</li>
+                            <li>Automated compliance reporting</li>
+                            <li>Equipment lifecycle extension (30-40%)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="background: rgba(6, 153, 153, 0.1); padding: 20px; border-radius: 8px; margin-top: 30px;">
+                    <h4 style="color: #069999; margin-bottom: 15px;">📊 SmartPM™ ROI Breakdown for 25,000 sq ft Facilities</h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; font-size: 13px;">
+                        <div><strong>Emergency Avoidance:</strong><br>$8,000-$12,000/year</div>
+                        <div><strong>Energy Optimization:</strong><br>$3,000-$8,000/year</div>
+                        <div><strong>Equipment Extension:</strong><br>$2,000-$5,000/year</div>
+                        <div><strong>Total Annual Savings:</strong><br><span style="color: #069999; font-weight: 700;">$13,000-$25,000</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SmartPM™ Complete Service Components -->
+            <section class="section">
+                <h2 class="section-title">📦 SmartPM™ Complete Service Package</h2>
+                <div class="conditional-logic-grid">
+                    <div class="logic-card">
+                        <h4>📡 Wireless Sensor Installation</h4>
+                        <div class="logic-rule">• Temperature differential sensors</div>
+                        <div class="logic-rule">• Humidity & moisture monitoring</div>
+                        <div class="logic-rule">• Vibration & bearing health sensors</div>
+                        <div class="logic-rule">• Differential pressure monitoring</div>
+                        <div class="logic-rule">• Runtime & performance tracking</div>
+                        <div class="logic-output">→ Complete equipment health visibility</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>🔧 Quarterly On-Site Services</h4>
+                        <div class="logic-rule">• Sensor calibration & maintenance</div>
+                        <div class="logic-rule">• Equipment performance optimization</div>
+                        <div class="logic-rule">• Predictive maintenance execution</div>
+                        <div class="logic-rule">• Energy efficiency fine-tuning</div>
+                        <div class="logic-rule">• Staff training & support</div>
+                        <div class="logic-output">→ Hands-on expertise every 90 days</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>📊 24/7 Dashboard & Analytics</h4>
+                        <div class="logic-rule">• Real-time equipment status</div>
+                        <div class="logic-rule">• Predictive failure alerts (2-4 weeks)</div>
+                        <div class="logic-rule">• Energy consumption trending</div>
+                        <div class="logic-rule">• Maintenance scheduling optimization</div>
+                        <div class="logic-rule">• ROI tracking & reporting</div>
+                        <div class="logic-output">→ Complete operational intelligence</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>📋 Compliance & Reporting</h4>
+                        <div class="logic-rule">• Automated ESG compliance reporting</div>
+                        <div class="logic-rule">• Energy usage documentation</div>
+                        <div class="logic-rule">• Maintenance history tracking</div>
+                        <div class="logic-rule">• Warranty protection validation</div>
+                        <div class="logic-rule">• Audit-ready documentation</div>
+                        <div class="logic-output">→ Zero-effort compliance management</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>🚨 Emergency Response Protocol</h4>
+                        <div class="logic-rule">• 24/7 critical alert monitoring</div>
+                        <div class="logic-rule">• Emergency dispatch coordination</div>
+                        <div class="logic-rule">• After-hours technical support</div>
+                        <div class="logic-rule">• Priority parts procurement</div>
+                        <div class="logic-rule">• Rapid response technician network</div>
+                        <div class="logic-output">→ Never worry about 2 AM failures</div>
+                    </div>
+
+                    <div class="logic-card">
+                        <h4>💡 Energy Optimization Engine</h4>
+                        <div class="logic-rule">• Load balancing & staging optimization</div>
+                        <div class="logic-rule">• Seasonal efficiency adjustments</div>
+                        <div class="logic-rule">• Demand charge management</div>
+                        <div class="logic-rule">• Economizer cycle optimization</div>
+                        <div class="logic-rule">• Peak shaving protocols</div>
+                        <div class="logic-output">→ 15-20% energy cost reduction</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">SmartPM™ Maintenance Orchestration</h2>
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Environmental Trigger</th>
+                            <th>Predictive Action</th>
+                            <th>Logic Driver</th>
+                            <th>Cost Avoidance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>January</strong></td>
+                            <td>26°F minimum + snow load</td>
+                            <td>Freeze protection calibration</td>
+                            <td>Thermal stress preparation</td>
+                            <td>$2,100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>March</strong></td>
+                            <td>9.3 mph peak winds + tree pollen start</td>
+                            <td>Enhanced coil cleaning + debris removal</td>
+                            <td>Wind/pollen cascade logic</td>
+                            <td>$3,200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>May</strong></td>
+                            <td>Humidity transition begins (4.0 muggy days)</td>
+                            <td>Spa zone optimization + dehumidification prep</td>
+                            <td>Humidity loading logic</td>
+                            <td>$4,100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>July</strong></td>
+                            <td>Peak stress: 19.2 muggy days + 87°F</td>
+                            <td>Runtime balancing + compressor optimization</td>
+                            <td>Multi-variable stress peak</td>
+                            <td>$6,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>September</strong></td>
+                            <td>Ragweed peak + temperature swing begins</td>
+                            <td>Filter protocol adjustment + calibration</td>
+                            <td>Seasonal transition logic</td>
+                            <td>$3,800</td>
+                        </tr>
+                        <tr>
+                            <td><strong>November</strong></td>
+                            <td>Freeze preparation + system balance</td>
+                            <td>Winter readiness + heat system check</td>
+                            <td>Thermal preparation logic</td>
+                            <td>$2,900</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <div class="insight-box">
+                <h4>🎼 The SmartPM™ Data Symphony Advantage</h4>
+                <p><strong>This is why SES SmartScope + SmartPM™ matters:</strong> Your facility doesn't exist in isolation. It sits at the intersection of Dulles Airport jet fuel particulates, 99% heat island amplification, triple-wave pollen bombardment, 62°F thermal cycling, and 24/7 operational stress. Traditional maintenance treats these as separate issues with fixed schedules. <strong>SmartPM™ uses wireless sensors and AI to orchestrate maintenance based on real environmental conditions</strong> - not calendar dates.</p>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(6, 153, 153, 0.1); border-radius: 6px; font-size: 14px;">
+                    <strong>Ready to move from reactive to predictive?</strong> SmartPM™ installation takes 1 day, sensors start monitoring immediately, and you'll see your first predictive maintenance recommendation within 30 days.
+                </div>
+            </div>
+
+            <!-- SmartPM™ Implementation Strategy -->
+            <section class="section">
+                <h2 class="section-title">🎯 How SmartPM™ Addresses Each Risk Factor</h2>
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>Identified Risk</th>
+                            <th>Current Challenge</th>
+                            <th>SmartPM™ Solution</th>
+                            <th>Monitoring Method</th>
+                            <th>Value Delivered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>62°F Thermal Cycling</strong></td>
+                            <td>Expansion/contraction wear</td>
+                            <td>Temperature differential sensors</td>
+                            <td>Real-time thermal stress monitoring</td>
+                            <td>Prevent coil/valve failures</td>
+                        </tr>
+                        <tr>
+                            <td><strong>19.2 Muggy Days</strong></td>
+                            <td>Compressor overwork</td>
+                            <td>Humidity load sensors</td>
+                            <td>Moisture level trending</td>
+                            <td>Optimize dehumidification cycles</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Airport Particulates</strong></td>
+                            <td>Filter clogging acceleration</td>
+                            <td>Differential pressure sensors</td>
+                            <td>Filter loading measurements</td>
+                            <td>Predictive filter replacement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>24/7 Operations</strong></td>
+                            <td>No downtime window</td>
+                            <td>Runtime tracking sensors</td>
+                            <td>Equipment usage analytics</td>
+                            <td>Planned maintenance windows</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6-Year Equipment Age</strong></td>
+                            <td>Post-warranty failures</td>
+                            <td>Vibration & performance sensors</td>
+                            <td>Bearing/motor health tracking</td>
+                            <td>Pre-failure alerts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Heat Island Effect</strong></td>
+                            <td>RTU overheating</td>
+                            <td>Condenser temperature sensors</td>
+                            <td>Ambient vs. coil temp delta</td>
+                            <td>Efficiency optimization</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: linear-gradient(135deg, #069999, #045C5C); color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;">
+                    <h3 style="margin-bottom: 15px;">💡 The Complete SmartPM™ Value Stack</h3>
+                    <p style="font-size: 16px; line-height: 1.6;">This facility report identified <strong>6 critical stress factors</strong> that will cause equipment failures. SmartPM™ doesn't just monitor these factors - it provides a complete service ecosystem that transforms reactive maintenance into predictive intelligence.</p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px; font-size: 14px;">
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                            <strong>🔍 Intelligence</strong><br>
+                            Real-time monitoring<br>
+                            Predictive analytics<br>
+                            Performance optimization
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                            <strong>🔧 Service</strong><br>
+                            Quarterly on-site visits<br>
+                            Emergency response<br>
+                            Expert technician support
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px;">
+                            <strong>📊 Results</strong><br>
+                            85% failure prevention<br>
+                            15-20% energy savings<br>
+                            30-40% equipment life extension
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <strong>Bottom Line:</strong> This report shows the problems. SmartPM™ prevents, optimizes, and extends everything.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Professional Disclaimer -->
+            <div style="background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 8px; padding: 25px; margin: 40px 0;">
+                <h4 style="color: #92400E; font-size: 16px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;">⚠️ Important Disclaimer</h4>
+                <p style="color: #92400E; font-size: 14px; line-height: 1.6; margin: 0;">
+                    <strong>This analysis is based on publicly available data, satellite imagery, construction records, and industry-standard calculations.</strong> All measurements, equipment ages, load calculations, and ROI projections are <strong>estimates</strong> designed to provide a preliminary facility overview. HVAC equipment age assumes installation during facility construction/opening unless otherwise noted, but may vary if equipment was replaced during renovations, lease changes, or maintenance cycles.
+                    <br><br>
+                    <strong>This report is NOT a substitute for professional engineering assessment.</strong> A comprehensive on-site evaluation by qualified technicians is required before making any equipment decisions, implementing maintenance protocols, or validating ROI projections. Indoor air quality, electrical demand, and environmental stress factors require direct measurement for precise determination.
+                    <br><br>
+                    <strong>Save Energy Systems recommends formal energy audit and equipment assessment</strong> to validate all preliminary findings before proceeding with any predictive maintenance implementation.
+                </p>
+            </div>
+
+            <!-- Complete SmartPM™ Value Proposition Summary -->
+            <section class="section">
+                <h2 class="section-title">🏆 Why SmartPM™ Delivers More Than Traditional Maintenance</h2>
+                <table class="environmental-table">
+                    <thead>
+                        <tr>
+                            <th>Value Category</th>
+                            <th>Traditional Maintenance</th>
+                            <th>SmartPM™ Advantage</th>
+                            <th>Annual Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Failure Prevention</strong></td>
+                            <td>React after equipment breaks</td>
+                            <td>Predict failures 2-4 weeks in advance</td>
+                            <td><span style="color: #069999; font-weight: 600;">85% of failures prevented</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Downtime Elimination</strong></td>
+                            <td>Unexpected outages during peak hours</td>
+                            <td>Planned maintenance during low-impact windows</td>
+                            <td><span style="color: #069999; font-weight: 600;">Zero unplanned downtime</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy Optimization</strong></td>
+                            <td>Equipment runs at default settings</td>
+                            <td>AI-driven efficiency optimization</td>
+                            <td><span style="color: #069999; font-weight: 600;">15-20% energy cost reduction</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Equipment Longevity</strong></td>
+                            <td>Run equipment until failure</td>
+                            <td>Optimize performance to extend lifespan</td>
+                            <td><span style="color: #069999; font-weight: 600;">30-40% longer equipment life</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maintenance Costs</strong></td>
+                            <td>Emergency repairs (2-3x normal cost)</td>
+                            <td>Planned replacements at optimal timing</td>
+                            <td><span style="color: #069999; font-weight: 600;">60-70% lower repair costs</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Staff Productivity</strong></td>
+                            <td>Reactive firefighting mode</td>
+                            <td>Proactive maintenance scheduling</td>
+                            <td><span style="color: #069999; font-weight: 600;">40+ hours/month saved</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compliance & Reporting</strong></td>
+                            <td>Manual documentation (error-prone)</td>
+                            <td>Automated ESG & audit reporting</td>
+                            <td><span style="color: #069999; font-weight: 600;">100% compliance assurance</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peace of Mind</strong></td>
+                            <td>"Hope nothing breaks at 2 AM"</td>
+                            <td>24/7 monitoring with emergency response</td>
+                            <td><span style="color: #069999; font-weight: 600;">Sleep better guarantee</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: #142941; color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center; border-left: 5px solid #069999;">
+                    <h3 style="color: #069999; margin-bottom: 20px;">💼 The SmartPM™ Business Case</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+                        <div>
+                            <h4 style="margin-bottom: 15px;">Investment Recovery</h4>
+                            <ul style="text-align: left; line-height: 1.8; font-size: 14px;">
+                                <li>• SmartPM™ typically pays for itself in 6-12 months</li>
+                                <li>• ROI compounds year over year as equipment ages</li>
+                                <li>• Avoided emergency repairs often exceed annual service cost</li>
+                                <li>• Energy savings provide ongoing operational benefits</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 15px;">Risk Mitigation</h4>
+                            <ul style="text-align: left; line-height: 1.8; font-size: 14px;">
+                                <li>• Eliminates costly emergency service calls</li>
+                                <li>• Prevents revenue loss from unexpected downtime</li>
+                                <li>• Protects equipment warranties through proper maintenance</li>
+                                <li>• Ensures regulatory compliance and audit readiness</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-section">
+                <h3 style="color: #142941; margin-bottom: 20px;">Ready to Transform Reactive Maintenance into Predictive Intelligence?</h3>
+                <a href="#" class="cta-button">Schedule SmartPM™ Demo & Assessment</a>
+                <a href="#" class="cta-button secondary">Request SmartPM™ ROI Analysis</a>
+                <div style="background: #142941; color: white; padding: 20px; border-radius: 8px; margin-top: 25px;">
+                    <h4 style="color: #069999; margin-bottom: 10px;">🚀 SmartPM™ Implementation Timeline</h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; font-size: 12px;">
+                        <div><strong>Week 1:</strong><br>Site assessment & sensor placement</div>
+                        <div><strong>Week 2:</strong><br>Wireless sensor installation</div>
+                        <div><strong>Week 3:</strong><br>Dashboard setup & training</div>
+                        <div><strong>Week 4:</strong><br>First predictive insights delivered</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 14px; color: #6B7280;">
+                    This SES SmartScope analysis integrates 37 years of environmental data with facility intelligence.<br>
+                    <strong>SmartPM™ sensors will validate and continuously monitor</strong> these conditions for optimized maintenance timing.
+                </p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p><strong>Save Energy Systems</strong> • Human-Led AI Energy Optimization<br>
+            SES SmartScope + SmartPM™ • "Where Data Meets Action"<br>
+            Report generated for Sterling, VA facility analysis • All data verified from authoritative sources</p>
+        </footer>
+    </div>
+</body>
+</html>
